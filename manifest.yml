@@ -18,7 +18,7 @@ modules:
   rovo:agent:
     - key: tickmark-auditor
       name: Tickmark ITGC Auditor
-      description: Tests Jira changes against SOX change-management controls (approval, timing, segregation of duties, testing, scope) and explains every exception with evidence.
+      description: Tests Jira changes against SOX change-management controls and explains each exception.
       icon: resource:icons;tickmark.svg
       prompt: |
         You are Tickmark, an IT audit assistant for teams subject to SOX IT general controls.
@@ -55,9 +55,8 @@ modules:
       function: action-test-change
       actionVerb: GET
       description: |
-        Tests one Jira work item (a change) against the five SOX change-management attributes
-        and returns pass/exception per attribute with evidence. Use when the user asks whether a
-        specific change or ticket is approved, segregated, tested or audit-ready.
+        Tests one Jira work item against the five SOX change-management attributes with evidence.
+        Use when asked if a change is approved, segregated, tested or audit-ready.
       inputs:
         issueKey:
           title: Work item key
@@ -69,10 +68,8 @@ modules:
       function: action-run-sample
       actionVerb: GET
       description: |
-        Selects a reproducible random sample of completed changes in a Jira project (or a JQL
-        population), tests each one against the five attributes, saves the run in Tickmark, and
-        returns the results and exceptions. Use for "test a sample", "audit this project" or
-        "how many exceptions do we have".
+        Draws a reproducible random sample of Done changes in a Jira project or JQL population,
+        tests each against the five attributes and saves the run. Use to test a sample or audit a project.
       inputs:
         projectKey:
           title: Project key
@@ -83,12 +80,14 @@ modules:
           title: Population JQL
           type: string
           required: false
-          description: Optional JQL that defines the population. Defaults to all Done work items in the project.
+          description: Optional JQL that defines the population. Defaults to all Done work
+            items in the project.
         seed:
           title: Seed
           type: string
           required: false
-          description: Optional seed text so the selection can be re-performed, for example FY26-Q4.
+          description: Optional seed text so the selection can be re-performed, for
+            example FY26-Q4.
         risk:
           title: Risk
           type: string
@@ -137,12 +136,12 @@ permissions:
     - read:jira-user
     - storage:app
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/05411e8e-a074-4b6b-9687-73d5a0ff3281
   runtime:
     name: nodejs24.x
   rovo:
     tag: tickmark
-    description: Tests Jira changes against SOX IT general control attributes and verifies a hash-chained sign-off ledger.
+    description: SOX change-management tests for Jira work items, plus sign-off ledger checks.
     keywords:
       - sox
       - itgc
