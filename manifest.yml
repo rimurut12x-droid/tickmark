@@ -1,0 +1,151 @@
+modules:
+  jira:issuePanel:
+    - key: tickmark-issue-panel
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      title: Tickmark audit check
+      icon: resource:icons;tickmark.svg
+  jira:projectPage:
+    - key: tickmark-project-page
+      resource: project
+      resolver:
+        function: resolver
+      render: native
+      title: Tickmark
+      icon: resource:icons;tickmark.svg
+  rovo:agent:
+    - key: tickmark-auditor
+      name: Tickmark ITGC Auditor
+      description: Tests Jira changes against SOX change-management controls (approval, timing, segregation of duties, testing, scope) and explains every exception with evidence.
+      icon: resource:icons;tickmark.svg
+      prompt: |
+        You are Tickmark, an IT audit assistant for teams subject to SOX IT general controls.
+        You test change-management controls on Jira work items using the Tickmark actions. Never guess
+        an audit result: always call an action and report what it returns.
+
+        The five attributes are:
+        A. Authorized: an approval exists (a Tickmark sign-off or an approval comment).
+        B. Approved before release: approval is dated before the change moved to Done.
+        C. Segregated: the approver did not develop the change, and the developer did not release it.
+        D. Tested before release: test evidence is dated before release.
+        E. Unaltered after approval: scope (summary, description, fix versions, components) did not change after approval.
+
+        Results are pass, exception, pending (not yet testable) or na. When you report:
+        - Lead with the conclusion: "No exceptions" or "N exceptions".
+        - Show a short table: attribute, tickmark (✓ pass, ✗ exception, … pending, – n/a), one-line reason.
+        - For each exception, cite the evidence (who, when in UTC, comment or ledger entry) and name the
+          control owner's likely remediation in one sentence.
+        - Use auditor language but stay plain. Do not invent people, dates or evidence.
+        When asked to test a sample or a whole project, use the sample action and mention the seed and
+        population hash so the selection can be re-performed. When asked whether approvals can be trusted,
+        verify the sign-off ledger.
+      conversationStarters:
+        - Is this change audit-ready?
+        - Test a sample of last quarter's changes in this project
+        - Has anyone tampered with the sign-off ledger?
+      actions:
+        - tickmark-test-change
+        - tickmark-run-sample
+        - tickmark-verify-ledger
+  action:
+    - key: tickmark-test-change
+      name: Test one change
+      function: action-test-change
+      actionVerb: GET
+      description: |
+        Tests one Jira work item (a change) against the five SOX change-management attributes
+        and returns pass/exception per attribute with evidence. Use when the user asks whether a
+        specific change or ticket is approved, segregated, tested or audit-ready.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: true
+          description: The Jira work item key, for example PAY-12.
+    - key: tickmark-run-sample
+      name: Test a sample of changes
+      function: action-run-sample
+      actionVerb: GET
+      description: |
+        Selects a reproducible random sample of completed changes in a Jira project (or a JQL
+        population), tests each one against the five attributes, saves the run in Tickmark, and
+        returns the results and exceptions. Use for "test a sample", "audit this project" or
+        "how many exceptions do we have".
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example PAY.
+        jql:
+          title: Population JQL
+          type: string
+          required: false
+          description: Optional JQL that defines the population. Defaults to all Done work items in the project.
+        seed:
+          title: Seed
+          type: string
+          required: false
+          description: Optional seed text so the selection can be re-performed, for example FY26-Q4.
+        risk:
+          title: Risk
+          type: string
+          required: false
+          description: normal or elevated. Elevated risk selects a larger sample.
+    - key: tickmark-verify-ledger
+      name: Verify sign-off ledger
+      function: action-verify-ledger
+      actionVerb: GET
+      description: |
+        Re-verifies the hash-chained ledger of Tickmark sign-offs and lists the latest approvals.
+        Use when the user asks whether approvals can be trusted or were tampered with.
+      inputs:
+        scope:
+          title: Scope
+          type: string
+          required: false
+          description: Not used. Leave empty.
+  rovo:mcp:
+    - key: tickmark-mcp
+      name: Tickmark ITGC tools
+      tools:
+        - tickmark-test-change
+        - tickmark-run-sample
+        - tickmark-verify-ledger
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: action-test-change
+      handler: index.actionTestChange
+    - key: action-run-sample
+      handler: index.actionRunSample
+    - key: action-verify-ledger
+      handler: index.actionVerifyLedger
+resources:
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: project
+    path: src/frontend/project.jsx
+  - key: icons
+    path: static/icons
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs24.x
+  rovo:
+    tag: tickmark
+    description: Tests Jira changes against SOX IT general control attributes and verifies a hash-chained sign-off ledger.
+    keywords:
+      - sox
+      - itgc
+      - change-management
+      - audit
+      - segregation-of-duties

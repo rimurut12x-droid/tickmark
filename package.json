@@ -1,0 +1,24 @@
+{
+  "name": "tickmark",
+  "version": "1.0.0",
+  "description": "Tickmark: SOX ITGC change-management testing inside Jira, built on Atlassian Forge.",
+  "scripts": {
+    "test": "node --test test/",
+    "lint": "forge lint",
+    "deploy": "forge deploy --non-interactive -e development"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@forge/cli": "^16.1.0",
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/bridge": "^7.5.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/react": "^12.6.1",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  },
+  "private": true
+}
