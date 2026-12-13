@@ -11,9 +11,9 @@ Deadline: **Tuesday 2026-12-22, 12:00 PT = 20:00 UTC**. Judging 2027-01-05 to 20
 | Bonus prizes | Best Agents (Rovo / assignable agents) · Best app with Atlassian MCP |
 | Built with | Atlassian Forge, UI Kit, Jira Cloud REST API, Forge KVS, Rovo agents and actions, Atlassian MCP (`rovo:mcp`), Node.js 24 |
 | Installation link | `TODO after deploy: developer console → Tickmark → Distribution → Share` |
-| App ID | `TODO after forge register (app.id in manifest.yml, the UUID part)` |
+| App ID | `05411e8e-a074-4b6b-9687-73d5a0ff3281` |
 | Repo (optional) | https://github.com/rimurut12x-droid/tickmark |
-| Demo video (YouTube, public) | `TODO after upload` |
+| Demo video (YouTube, public) | https://youtu.be/sG_2I10VSd0 |
 | Team | solo |
 
 ## Text description (paste into "About the project")
