@@ -235,5 +235,9 @@ export const Tickmark: React.FC = () => {
 };
 
 export const RemotionRoot: React.FC = () => (
-  <Composition id="Tickmark" component={Tickmark} durationInFrames={sec(END)} fps={FPS} width={1920} height={1080} />
+  <>
+    <Composition id="Tickmark" component={Tickmark} durationInFrames={sec(END)} fps={FPS} width={1920} height={1080} />
+    {/* Devpost thumbnail (3:2), title card without captions */}
+    <Composition id="Thumbnail" component={Title} durationInFrames={90} fps={FPS} width={1500} height={1000} />
+  </>
 );
