@@ -47,7 +47,7 @@ Keys are sorted, hashed (SHA-256) and fed with the seed into a deterministic PRN
 5. Open the change *"Tighten payout approval threshold to $10,000"* → the **Tickmark audit check** panel → write what you reviewed → **Sign off this change**. Then open *"Refactor fee calculator into its own service"*: sign-off is blocked because you moved it into progress.
 6. **Sign-off ledger** tab re-verifies every seal.
 7. Rovo (sites with Rovo enabled): open Rovo chat → agents → **Tickmark ITGC Auditor** → *"Test a sample of changes in project KEY"*.
-8. MCP: an admin enables external MCP exposure for the app in Atlassian Administration, then a client connects to `https://mcp.atlassian.com/forge/<appId>` and sees the tools `tickmark-test-change`, `tickmark-run-sample`, `tickmark-verify-ledger`.
+8. MCP: an admin enables external MCP exposure for the app in Atlassian Administration, then a client connects to `https://mcp.atlassian.com/forge/05411e8e-a074-4b6b-9687-73d5a0ff3281` and sees the tools `tickmark-test-change`, `tickmark-run-sample`, `tickmark-verify-ledger`.
 
 The demo works on any Jira workflow whose statuses map to the To Do / In Progress / Done categories (the defaults do).
 

@@ -72,9 +72,9 @@ Per-project attribute configuration (approval statuses, test link types), a Bitb
 
 **Specialized Industries.** Built for finance teams and any company subject to SOX (or similar regimes such as SOC 1, ISO 27001 change management and DORA). It encodes the insider knowledge of IT audit: the five standard change-management attributes, sample sizing by population and risk, reproducible selection, and workpaper conventions such as tickmarks and population completeness hashes.
 
-**Best Agents (Rovo).** The `tickmark-auditor` `rovo:agent` uses three reusable actions: `tickmark-test-change` (GET, one work item), `tickmark-run-sample` (GET, seeded sample of a project or JQL population, saved as a run), and `tickmark-verify-ledger` (GET). The prompt forces the agent to call an action instead of guessing and to cite evidence for every exception. Shown in the demo video.
+**Best Agents (Rovo).** The `tickmark-auditor` `rovo:agent` uses three reusable actions: `tickmark-test-change` (GET, one work item), `tickmark-run-sample` (GET, seeded sample of a project or JQL population, saved as a run), and `tickmark-verify-ledger` (GET). The prompt forces the agent to call an action instead of guessing and to cite evidence for every exception. The agent and its actions are declared in `manifest.yml` and share the engine shown in the demo video.
 
-**Best app with Atlassian MCP.** The `rovo:mcp` module `tickmark-mcp` exposes the same three actions as MCP tools. An admin enables external MCP exposure for the app in Atlassian Administration; clients connect to `https://mcp.atlassian.com/forge/<appId>` with OAuth 2.1 and call the tools with the signed-in user's Jira permissions.
+**Best app with Atlassian MCP.** The `rovo:mcp` module `tickmark-mcp` exposes the same three actions as MCP tools. An admin enables external MCP exposure for the app in Atlassian Administration; clients connect to `https://mcp.atlassian.com/forge/05411e8e-a074-4b6b-9687-73d5a0ff3281` with OAuth 2.1 and call the tools with the signed-in user's Jira permissions.
 
 ## Testing instructions for judges (paste)
 
@@ -85,6 +85,6 @@ Per-project attribute configuration (approval statuses, test link types), a Bitb
 5. Open the work item "Tighten payout approval threshold to $10,000" → **Tickmark audit check** panel → describe what you reviewed → **Sign off this change**. Then open "Refactor fee calculator into its own service": sign-off is blocked because you moved it into progress (segregation of duties).
 6. **Sign-off ledger** tab: every seal is re-verified.
 7. Rovo (only on sites with Rovo enabled): open Rovo chat → **Tickmark ITGC Auditor** → "Test a sample of changes in project KEY with seed FY26-Q4" or "Is KEY-13 audit-ready?".
-8. MCP (optional): Atlassian Administration → enable external MCP exposure for Tickmark → connect an MCP client to `https://mcp.atlassian.com/forge/<appId>`.
+8. MCP (optional): Atlassian Administration → enable external MCP exposure for Tickmark → connect an MCP client to `https://mcp.atlassian.com/forge/05411e8e-a074-4b6b-9687-73d5a0ff3281`.
 
 No configuration, API keys or external services are needed. The default workflow status categories (To Do / In Progress / Done) are all Tickmark requires.
