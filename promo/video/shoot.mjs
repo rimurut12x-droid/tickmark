@@ -7,10 +7,12 @@ const PROJECT_PAGE = `${SITE}/jira/software/projects/PAY/apps/05411e8e-a074-4b6b
 const OUT = "public/shots";
 const only = process.argv[2];
 
-const ctx = await chromium.launchPersistentContext("/tmp/tickmark-chrome-profile", {
-  channel: "chrome", headless: false, viewport: { width: 1600, height: 900 }, deviceScaleFactor: 2, timezoneId: "UTC",
-});
-const page = ctx.pages()[0] || (await ctx.newPage());
+// Google blocks sign-in inside a Playwright-launched browser, so connect to a plain
+// Chrome started with --remote-debugging-port=9333 where the owner signed in by hand.
+const browser = await chromium.connectOverCDP("http://localhost:9333");
+const ctx = browser.contexts()[0];
+const page = await ctx.newPage();
+await page.setViewportSize({ width: 1600, height: 900 });
 // Wait (up to 10 min) until this window is signed in to the demo site.
 await page.goto(SITE + "/jira/projects");
 for (let i = 0; ; i++) {
@@ -33,17 +35,19 @@ const shot = async (name) => {
   await page.screenshot({ path: `${OUT}/${name}.png` });
   console.log("shot", name);
 };
-const app = () => page.frameLocator('iframe[title^="Embedded app content"]').first();
+// UI Kit renders natively in the Jira page; the Forge iframe on the page is a hidden resource host.
+const app = () => page;
 
 async function openPanel(key) {
   await page.goto(`${SITE}/browse/${key}`);
   await page.getByRole("heading", { level: 1 }).first().waitFor({ timeout: 30000 }).catch(() => {});
-  await page.waitForTimeout(2500);
-  if (!(await page.locator('iframe[title^="Embedded app content"]').count())) {
+  // The panel iframe can take a while; only open it from the menu if it never shows up.
+  const loaded = await page.getByText("Tickmark audit check").first().waitFor({ timeout: 25000 }).then(() => true).catch(() => false);
+  if (!loaded) {
     await page.getByRole("button", { name: "View app actions" }).first().click();
     await page.getByRole("menuitem", { name: /Tickmark audit check/ }).click();
   }
-  await app().getByText(/audit attributes clear/).waitFor({ timeout: 45000 });
+  await app().getByText(/audit attributes clear/).waitFor({ timeout: 90000 });
   await page.waitForTimeout(800);
 }
 
@@ -53,8 +57,6 @@ async function scrollPanelTo(text, offset = 140) {
     // scroll the outer issue view so the element sits near the top
     n.scrollIntoView({ block: "start" });
   }, offset).catch(() => {});
-  const frame = page.locator('iframe[title^="Embedded app content"]').first();
-  await frame.evaluate((f) => f.scrollIntoView({ block: "start" }));
   await page.mouse.wheel(0, -offset);
   await page.waitForTimeout(600);
 }
@@ -118,4 +120,5 @@ if (!only || only === "panels") {
   }
 }
 
-await ctx.close();
+await page.close();
+await browser.close().catch(() => {});

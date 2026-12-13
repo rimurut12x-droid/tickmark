@@ -5,3 +5,4 @@ promo/node_modules/
 promo/out/
 *.log
 .DS_Store
+promo/video/out/
