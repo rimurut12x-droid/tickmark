@@ -12,7 +12,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Inter";
-import { CLIPS, END, SCENES, WORDS } from "./words";
+import { CLIPS, END, SCENES, VO, WORDS } from "./words";
 
 const { fontFamily } = loadFont();
 const FPS = 30;
@@ -74,7 +74,7 @@ const Hook: React.FC = () => {
       </FadeIn>
       <div style={{ display: "flex", gap: 28, marginTop: 70, flexWrap: "wrap", justifyContent: "center" }}>
         {qs.map((q, i) => (
-          <FadeIn key={q} delay={sec(4.1) + i * 22}>
+          <FadeIn key={q} delay={sec(4.9) + i * 40}>
             <div style={{ fontSize: 40, padding: "18px 30px", borderRadius: 14, background: "white", color: INK, border: `3px solid ${INK}` }}>
               {q}
             </div>
@@ -174,7 +174,7 @@ const Close: React.FC = () => (
     <FadeIn>
       <div style={{ fontSize: 46, color: "#cfe3d8", textAlign: "center" }}>No backend · No egress · Built on Atlassian Forge</div>
     </FadeIn>
-    <FadeIn delay={sec(3.3)}>
+    <FadeIn delay={sec(4.3)}>
       <div style={{ display: "flex", alignItems: "center", gap: 30, marginTop: 60 }}>
         <Mark size={110} />
         <div style={{ fontSize: 110, color: "white", fontWeight: 800 }}>Tickmark</div>
@@ -226,12 +226,10 @@ export const Tickmark: React.FC = () => {
         );
       })}
       <Captions />
-      {CLIPS.map((c) => (
-        <Sequence key={c.src} from={sec(c.at)}>
-          <Audio src={staticFile(c.src)} />
-        </Sequence>
-      ))}
-      <Audio src={staticFile("music.wav")} volume={0.12} />
+      <Sequence from={sec(0.4)}>
+        <Audio src={staticFile(VO)} />
+      </Sequence>
+      <Audio src={staticFile("music.wav")} volume={0.1} loop />
     </AbsoluteFill>
   );
 };
