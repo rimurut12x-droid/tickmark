@@ -24,7 +24,7 @@ function App() {
     }
   };
 
-  useEffect(() => { if (issueKey) load(); }, [issueKey]);
+  useEffect(() => { if (issueKey) void load(); }, [issueKey]);
 
   const signOff = async () => {
     setBusy(true);
