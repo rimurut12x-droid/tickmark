@@ -20,7 +20,7 @@ export const DEFAULT_CONFIG = {
   scopeFields: ['summary', 'description', 'Fix Version', 'fixVersions', 'Component', 'components'],
 };
 
-const ms = (iso) => (iso ? new Date(iso).getTime() : NaN);
+const ms = (iso) => (iso ? new Date(iso).getTime() : Number.NaN);
 
 function regex(source) {
   try {
