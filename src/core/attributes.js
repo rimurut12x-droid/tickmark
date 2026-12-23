@@ -20,7 +20,7 @@ export const DEFAULT_CONFIG = {
   scopeFields: ['summary', 'description', 'Fix Version', 'fixVersions', 'Component', 'components'],
 };
 
-const ms = (iso) => (iso ? new Date(iso).getTime() : NaN);
+const ms = (iso) => (iso ? new Date(iso).getTime() : Number.NaN);
 
 function regex(source) {
   try {
@@ -75,7 +75,7 @@ export function analyzeChange({ issue, changelog = [], comments = [], statusCate
   // 2. Release (implementation) = last move into a Done-category status, if it is Done now.
   const isDone = issue.statusCategory === 'done';
   const release = isDone ? [...transitions].reverse().find((t) => t.cat === 'done') || null : null;
-  const releasedAt = release ? ms(release.at) : NaN;
+  const releasedAt = release ? ms(release.at) : Number.NaN;
 
   // 3. Approvals: Tickmark sign-offs + approval comments.
   const approvalRe = regex(cfg.approvalPattern);
